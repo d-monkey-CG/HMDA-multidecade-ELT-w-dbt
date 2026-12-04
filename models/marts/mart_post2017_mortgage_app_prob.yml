@@ -1,0 +1,58 @@
+
+version: 2
+
+models:
+  - name: mart_post2017_mortgage_app_prob
+    description: >
+      Analytical dataset containing HMDA mortgage loan application
+      records from 2018 onward. Includes applicant financial
+      characteristics, loan details, property values, loan outcomes,
+      and denial reasons. Designed to support analysis of mortgage
+      approval rates and factors associated with loan decisions.
+
+    columns:
+      - name: activity_year
+        description: Calendar year in which the mortgage application activity occurred.
+        tests:
+          - not_null
+
+      - name: state_code
+        description: Two-character state code identifying the property location.
+        tests:
+          - not_null
+
+      - name: loan_amount
+        description: Requested or originated mortgage loan amount.
+
+      - name: applicant_income
+        description: Reported applicant income.
+
+      - name: interest_rate
+        description: Interest rate associated with the mortgage loan.
+
+      - name: property_value
+        description: Estimated value of the property securing the mortgage loan.
+
+      - name: debt_to_income_ratio
+        description: Applicant's debt-to-income ratio (DTI).
+        tests:
+          - not_null
+
+      - name: loan_type
+        description: HMDA loan type classification.
+
+      - name: loan_purpose
+        description: Purpose of the mortgage loan application.
+
+      - name: action_taken
+        description: Final action taken by the lender on the mortgage application.
+        tests:
+          - not_null
+
+      - name: primary_denial_reason
+        description: Primary reason reported by the lender for denying the mortgage application.
+    
+      - name: loan_to_value_ratio
+        description: The ratio of the total loan amount to the property value used in making the credit decision.
+        tests:
+          - not_null
