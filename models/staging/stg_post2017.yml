@@ -26,3 +26,7 @@ models:
       - name: action_taken
         tests:
           - not_null
+      
+      - name: combined_loan_to_value_ratio
+        tests:
+          - not_null

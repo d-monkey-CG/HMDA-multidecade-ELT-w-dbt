@@ -28,5 +28,5 @@ select
     sdhc.zipcode
 
 from {{ ref('stg_post2017') }} as sp
-left join {{ ref('stg_dim_hud_crosswalk') }} as sdhc
+left join {{ ref('stg_dim_crosswalk_2010') }} as sdhc
     on sp.census_tract = sdhc.census_tract

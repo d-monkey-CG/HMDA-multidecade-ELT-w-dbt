@@ -34,3 +34,23 @@ seeds:
         "State Code": string
         "County Name": string
         "State Name": string
+
+    TRACT-ZIP_2010:
+      +column_types:
+        "tract": string
+        "zipcode": string
+        "res_ratio": string
+        "bus_ratio": string
+        "oth_ratio": string
+        "tot_ratio": string
+
+    TRACT-ZIP_2020:
+      +column_types:
+        "tract": string
+        "zipcode": string
+        "city": string
+        "state": string
+        "res_ratio": string
+        "bus_ratio": string
+        "oth_ratio": string
+        "tot_ratio": string
