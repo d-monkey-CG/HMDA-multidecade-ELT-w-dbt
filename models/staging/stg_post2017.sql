@@ -11,7 +11,7 @@ renamed as (
         cast(activity_year as int64) as activity_year,
         cast(state_code as string) as state_code,
         safe_cast(loan_amount as float64) as loan_amount,
-        safe_cast(combined_loan_to_value_ratio as float64) as loan_to_value_ratio,
+        safe_cast(combined_loan_to_value_ratio as float64) as combined_loan_to_value_ratio,
         safe_cast(income as float64) * 1000.0 as applicant_income,
         safe_cast(rate_spread as float64) as rate_spread,
         safe_cast(county_code as string) as county_code,

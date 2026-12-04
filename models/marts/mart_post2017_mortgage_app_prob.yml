@@ -1,58 +1,69 @@
-
 version: 2
 
 models:
   - name: mart_post2017_mortgage_app_prob
-    description: >
-      Analytical dataset containing HMDA mortgage loan application
-      records from 2018 onward. Includes applicant financial
-      characteristics, loan details, property values, loan outcomes,
-      and denial reasons. Designed to support analysis of mortgage
-      approval rates and factors associated with loan decisions.
-
+    description: "Cleaned post-2017 HMDA loan-level table containing core financial ratios, loan terms, and underwriting outcomes."
     columns:
       - name: activity_year
-        description: Calendar year in which the mortgage application activity occurred.
-        tests:
+        description: "The calendar year in which the HMDA loan application was acted upon (2018 or later)."
+        data_tests:
           - not_null
 
       - name: state_code
-        description: Two-character state code identifying the property location.
-        tests:
+        description: "Two-letter USPS state or territory abbreviation where the property is located."
+        data_tests:
           - not_null
 
       - name: loan_amount
-        description: Requested or originated mortgage loan amount.
+        description: "The dollar amount of the covered loan or application."
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+
+      - name: combined_loan_to_value_ratio
+        description: "Ratio of the total amount of debt secured by the property to the value of the property."
+        data_tests:
+          - not_null
 
       - name: applicant_income
-        description: Reported applicant income.
+        description: "Gross annual income relied on in making the credit decision (in thousands of dollars)."
+        data_tests:
+          - not_null
 
       - name: interest_rate
-        description: Interest rate associated with the mortgage loan.
+        description: "The interest rate for the covered loan or application, expressed as a percentage."
+        data_tests:
+          - not_null
 
       - name: property_value
-        description: Estimated value of the property securing the mortgage loan.
+        description: "The value of the property securing the covered loan or proposed to secure the covered loan."
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
 
       - name: debt_to_income_ratio
-        description: Applicant's debt-to-income ratio (DTI).
-        tests:
+        description: "The ratio of the applicant's total monthly debt to total monthly income (includes discrete bins such as '<20%', '30%-<36%', '>60%', or exact percentages)."
+        data_tests:
           - not_null
 
       - name: loan_type
-        description: HMDA loan type classification.
+        description: "Type of loan (e.g., Conventional, FHA insured, VA guaranteed, FSA/RHS)."
+        data_tests:
+          - not_null
 
       - name: loan_purpose
-        description: Purpose of the mortgage loan application.
+        description: "Purpose of the loan (e.g., Home purchase, Home improvement, Refinancing, Cash-out refinancing)."
+        data_tests:
+          - not_null
 
       - name: action_taken
-        description: Final action taken by the lender on the mortgage application.
-        tests:
+        description: "Final disposition of the application (e.g., Loan originated, Application approved but not accepted, Application denied, Application withdrawn, File closed for incompleteness)."
+        data_tests:
           - not_null
 
       - name: primary_denial_reason
-        description: Primary reason reported by the lender for denying the mortgage application.
-    
-      - name: loan_to_value_ratio
-        description: The ratio of the total loan amount to the property value used in making the credit decision.
-        tests:
-          - not_null
+        description: "The primary reason for application denial (applicable when action_taken indicates a denial)."
