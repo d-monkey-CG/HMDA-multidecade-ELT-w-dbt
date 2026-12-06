@@ -42,6 +42,11 @@ renamed as (
             else 'Other / Not applicable'
         end as loan_purpose,
 
+        case safe_cast(lien_status as int64)
+            when 1 then 'first lien'
+            when 2 then 'subordinate lien'
+        end as lien_status,    
+
         -- Action Taken
         case safe_cast(action_taken as int64)
             when 1 then 'Loan originated'
