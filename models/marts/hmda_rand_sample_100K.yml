@@ -1,0 +1,37 @@
+
+version: 2
+
+models:
+  - name: hmda_rand_sample_100k
+    description: >
+      Random sample of up to 100,000 USA HMDA mortgage
+      application records per activity year. Records are
+      randomly selected within each year using ROW_NUMBER()
+      and RAND() in BigQuery.
+
+    columns:
+      - name: activity_year
+        description: Year the mortgage application was reported.
+        data_tests:
+          - not_null
+
+      - name: state_code
+        description: Two-character state abbreviation.
+        data_tests:
+          - not_null
+
+      - name: loan_amount
+        description: Requested mortgage loan amount.
+
+      - name: applicant_income
+        description: Applicant income reported in HMDA.
+
+      - name: action_taken
+        description: Final action taken on the mortgage application.
+        data_tests:
+          - not_null
+
+      - name: random_rank
+        description: Randomized row ranking within each activity year.
+        data_tests:
+          - not_null
