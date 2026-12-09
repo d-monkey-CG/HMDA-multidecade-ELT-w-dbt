@@ -41,4 +41,4 @@ WHERE action_taken IN (
     'Application denied'
 )
 
-AND lien_status = 'first lien'
+AND lien_status = 'first lien' AND interest_rate <= 20.01
